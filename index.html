@@ -116,6 +116,62 @@ img{display:block;max-width:none}
 .hatch{background:url(a/hatch.webp) 0 0/516px auto repeat;opacity:.5}
 .cap .hatch{position:absolute;left:0;right:0;top:765px;height:56px;border-top:1px dashed #d4d4d4}
 
+
+/* text wipe: left to right */
+.rv{-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.wp{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
+.wp.go{animation:wipe 1s cubic-bezier(.3,.6,.2,1) var(--wd,0s) forwards}
+@keyframes wipe{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+html:not(.mo) .wp{-webkit-mask-image:none;mask-image:none}
+
+/* hero dots */
+.hero .dz{position:absolute;left:0;top:0;width:1710px;height:962px;pointer-events:none}
+
+/* capability card variants */
+.card{transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:not(.act){opacity:0;transform:translateY(16px) scale(.985);pointer-events:none}
+.tb span{display:inline-block}
+.card .row{position:absolute;left:21px;right:21px;height:24px;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:background-color .4s}
+.card .row.on{background:rgba(73,157,248,.35)}
+.card .row .tr{flex:1;height:8px;border:1px solid rgba(255,255,255,.35);position:relative}
+.card .row .tr b{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.55);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.card.act .row .tr b{transform:scaleX(var(--w))}
+.card .row.on .tr b{background:#499df8}
+.card .row .vl{width:52px;text-align:right}
+.card .spk{position:absolute;left:21px;top:256px;width:465px;height:40px}
+.card .spk path{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.6,.2,1) .2s}
+.card.act .spk path{stroke-dashoffset:0}
+.card .lg{position:absolute;left:21px;right:21px;height:27px;display:grid;grid-template-columns:96px 1fr 56px 70px;align-items:center;gap:8px;padding:0 8px;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.78);border-bottom:1px dashed rgba(255,255,255,.18);transition:background-color .4s,opacity .5s}
+.card .lg.on{background:rgba(73,157,248,.35)}
+.card .lg .s{text-align:right}
+.card .lg .bad{color:#ffb09a}.card .lg .ok{color:#a6f0ae}
+.card .mt{position:absolute;top:126px;width:149px;height:58px;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.08);padding:9px 10px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;transition:background-color .45s,border-color .45s}
+.card .mt small{display:block;margin-top:8px;font-size:9px;color:rgba(255,255,255,.65)}
+.card .mt em{position:absolute;right:6px;top:6px;font-style:normal;font-size:7.5px;padding:2px 4px;background:#fac344;color:#111}
+.card .mt.on{background:#499df8;border-color:#499df8}
+.card .am{position:absolute;top:200px;width:108px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.08);font-size:11px;transition:background-color .45s,border-color .45s}
+.card .am.on{background:#fff;color:#111;border-color:#fff}
+.card .dep{position:absolute;left:21px;top:246px;width:465px;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#141518;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.card .dep::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#499df8}.card .dep::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:#fac344}
+
+/* compare: two modes */
+.cmp .tabs{cursor:default}
+.cmp .tabs button{height:75px;display:flex;align-items:center;justify-content:center;border:1px dashed #292929;font-size:18px;line-height:22px;font-weight:500;letter-spacing:-.4px;position:relative;color:rgba(255,255,255,.55);transition:color .3s,background-color .3s}
+.cmp .tabs button:first-child{width:780px}.cmp .tabs button:last-child{width:787px;margin-left:-1px}
+.cmp .tabs button:hover{color:rgba(255,255,255,.85);background:#050505}
+.cmp .tabs button[aria-selected=true]{color:#fff}
+.cmp .tabs .gb{position:absolute;left:-1px;top:-1px;height:7px;width:520px;transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cmp .tabs .gb.g{background:#40aa4a}.cmp .tabs .gb.r{background:#ec7856}
+.cmp .tabs button[aria-selected=false] .gb{transform:scaleX(0)!important}
+.cmp .pane{position:absolute;inset:0;transition:opacity .5s;pointer-events:none}
+.cmp .pane>*{pointer-events:auto}
+.cmp .pane:not(.act){opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.cmp .ill .art{position:absolute;inset:0}
+.cmp .ill .art>*{position:absolute;left:0;top:0;width:779px;height:713px;transition:opacity .6s}
+.cmp .ill .art>.off{opacity:0}
+.io .fl{stroke-dashoffset:0;animation:flw 1.2s linear infinite}@keyframes flw{to{stroke-dashoffset:-12}}
+.io .xk,.io .dn{animation:blk 1.6s steps(2,jump-none) infinite}@keyframes blk{50%{opacity:.25}}
+
 /* ---------- QUESTIONS ---------- */
 .qs{background:#000;color:#fff;height:817px;padding:120px 72px 0;text-align:center}
 .qs .tag{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7);font-size:10px;line-height:12px;font-weight:500;padding:6px 14px;letter-spacing:.8px}
@@ -235,7 +291,7 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
   .hdr nav .btn{margin:16px 0 0;width:100%;height:48px}
   .hero{height:auto;min-height:640px;padding:150px 20px 110px}
   .hero .bg{left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px)}
-  .hero .cv{width:1100px;height:620px}
+  .hero .cv,.hero .dz{width:1100px;height:620px}
   .hero .cnt{position:relative;top:0}
   .hero h1{width:auto;max-width:620px;font-size:clamp(42px,9vw,64px);line-height:1;letter-spacing:-1px}
   .hero p{width:auto;max-width:540px;font-size:16px;margin-top:22px}
@@ -267,7 +323,9 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
   .cmp .tabs .gb{width:100%}
   .cmp .body{height:auto;display:flex;flex-direction:column}
   .cmp .ill{position:relative;width:100%;height:auto;aspect-ratio:779/713;order:2}
-  .cmp .ill img{width:100%;height:100%}
+  .cmp .ill .art>*{width:100%;height:100%}
+  .cmp .pane{position:relative;inset:auto}.cmp .pane:not(.act){display:none}
+  .cmp .tabs button{flex:1;width:auto!important;font-size:13px;height:56px}.cmp .tabs .gb{width:100%}
   .cmp h2{position:static;padding:32px 20px 0;font-size:clamp(32px,7vw,44px);line-height:1.05}
   .cmp h2 br{display:none}
   .acc2{position:static;width:auto;padding:32px 20px 12px}
@@ -327,6 +385,7 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
 <section class="hero" id="top">
   <div class="bg"><img src="a/hero_bg.webp" alt="" width="960" height="540"></div>
   <img class="cv" src="a/hero_canvas.webp" alt="" width="1710" height="962">
+  <canvas class="dz" aria-hidden="true"></canvas>
   <div class="cnt">
     <h1 class="rv">Payment Performance and Control Platform</h1>
     <p class="rv" style="--d:.08">SmartPayz gives you complete control over payment flows, intelligent routing, and real-time performance optimization — all through one unified platform.</p>
@@ -362,13 +421,13 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
     </div>
     <div class="pnlw"><div class="pnl rv" style="--d:.1" aria-hidden="true">
       <div class="pbg"></div><div class="grain"></div><div class="shade"></div>
-      <div class="tb" style="left:151px;top:116px;width:315px;height:84px">Currencies</div>
-      <div class="tb" style="left:135px;top:130px;width:347px;height:70px">Limits</div>
-      <div class="tb" style="left:119px;top:144px;width:379px;height:56px">Retries</div>
-      <div class="tb" style="left:103px;top:158px;width:411px;height:42px">Providers</div>
-      <div class="tb" style="left:87px;top:172px;width:443px;height:28px">Market flows</div>
-      <div class="tb" style="left:71px;top:186px;width:475px;height:14px">Cascading fallbacks</div>
-      <div class="card">
+      <div class="tb" style="left:151px;top:116px;width:315px;height:84px"><span>Currencies</span></div>
+      <div class="tb" style="left:135px;top:130px;width:347px;height:70px"><span>Limits</span></div>
+      <div class="tb" style="left:119px;top:144px;width:379px;height:56px"><span>Retries</span></div>
+      <div class="tb" style="left:103px;top:158px;width:411px;height:42px"><span>Providers</span></div>
+      <div class="tb" style="left:87px;top:172px;width:443px;height:28px"><span>Market flows</span></div>
+      <div class="tb" style="left:71px;top:186px;width:475px;height:14px"><span>Cascading fallbacks</span></div>
+      <div class="card act" data-k="0">
         <span class="mn" style="left:21px;top:22px">Rule / 01</span>
         <span class="mn live"><i></i>Live</span>
         <div class="dl" style="top:46px"></div>
@@ -389,6 +448,56 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
         <span class="mn ck" style="left:146px"><img src="a/check.svg" alt="">Providers</span>
         <span class="mn ck" style="left:247px"><img src="a/check.svg" alt="">Flows</span>
       </div>
+      <div class="card" data-k="1">
+        <span class="mn" style="left:21px;top:22px">Route / 02</span>
+        <span class="mn live"><i></i>Optimizing</span>
+        <div class="dl" style="top:46px"></div>
+        <div class="rt">+11.4%</div>
+        <span class="mn" style="right:21px;top:76px;letter-spacing:.1em">Approval uplift · 30D</span>
+        <div class="dl" style="top:112px"></div>
+        <div class="row" data-t style="top:124px"><span>PSP 01</span><span class="tr"><b style="--w:.78"></b></span><span class="vl">78.2%</span></div>
+        <div class="row on" data-t style="top:154px"><span>PSP 02</span><span class="tr"><b style="--w:.93"></b></span><span class="vl">92.6%</span></div>
+        <div class="row" data-t style="top:184px"><span>PSP 03</span><span class="tr"><b style="--w:.84"></b></span><span class="vl">84.1%</span></div>
+        <div class="row" data-t style="top:214px"><span>PSP 04</span><span class="tr"><b style="--w:.89"></b></span><span class="vl">88.9%</span></div>
+        <div class="dl" style="top:246px"></div>
+        <svg class="spk" viewBox="0 0 465 40" preserveAspectRatio="none"><path d="M0 34 40 31 80 33 120 27 160 29 200 22 240 24 280 17 320 19 360 11 400 13 440 6 465 4" fill="none" stroke="#82d2fa" stroke-width="1.5"/></svg>
+        <span class="mn ck" style="left:21px"><img src="a/check.svg" alt="">Smart routing</span>
+        <span class="mn ck" style="left:160px"><img src="a/check.svg" alt="">Cascading</span>
+        <span class="mn ck" style="left:270px"><img src="a/check.svg" alt="">Real-time decisions</span>
+      </div>
+      <div class="card" data-k="2">
+        <span class="mn" style="left:21px;top:22px">Log / 03</span>
+        <span class="mn live"><i></i>Streaming</span>
+        <div class="dl" style="top:46px"></div>
+        <div class="rt">TXN-8042</div>
+        <span class="mn" style="right:21px;top:76px;letter-spacing:.1em">Visa •••• 4417 · BRL 620</span>
+        <div class="dl" style="top:112px"></div>
+        <div class="lg" data-t style="top:120px"><span>12:04:11.204</span><span>Auth request</span><span>PSP 01</span><span class="s">Sent</span></div>
+        <div class="lg" data-t style="top:147px"><span>12:04:11.612</span><span class="bad">Declined · 05 do not honor</span><span>PSP 01</span><span class="s bad">✕ Fail</span></div>
+        <div class="lg" data-t style="top:174px"><span>12:04:11.640</span><span>Cascade → fallback</span><span>PSP 02</span><span class="s">Routed</span></div>
+        <div class="lg on" data-t style="top:201px"><span>12:04:12.018</span><span class="ok">Approved</span><span>PSP 02</span><span class="s ok">✓ OK</span></div>
+        <div class="lg" data-t style="top:228px"><span>12:04:12.020</span><span>Player #20931 · webhook</span><span>—</span><span class="s">Logged</span></div>
+        <span class="mn" style="left:21px;top:272px;color:rgba(255,255,255,.55)">Root cause found in 0.4 s</span>
+        <span class="mn ck" style="left:21px"><img src="a/check.svg" alt="">Full logs</span>
+        <span class="mn ck" style="left:132px"><img src="a/check.svg" alt="">Player insight</span>
+        <span class="mn ck" style="left:270px"><img src="a/check.svg" alt="">Issue detection</span>
+      </div>
+      <div class="card" data-k="3">
+        <span class="mn" style="left:21px;top:22px">Cashier / 04</span>
+        <span class="mn live"><i></i>Personalized</span>
+        <div class="dl" style="top:46px"></div>
+        <div class="rt">Deposit</div>
+        <span class="mn" style="right:21px;top:76px;letter-spacing:.1em">Player #20931 · BR · PT-BR</span>
+        <div class="dl" style="top:112px"></div>
+        <div class="mt on" data-t data-m="PIX" style="left:21px"><em>Best for you</em>PIX<small>Instant</small></div>
+        <div class="mt" data-t data-m="Card" style="left:178px">Card<small>Visa · Mastercard</small></div>
+        <div class="mt" data-t data-m="Boleto" style="left:335px">Boleto<small>1–2 days</small></div>
+        <span class="am" data-t style="left:21px">R$ 50</span><span class="am" data-t style="left:140px">R$ 100</span><span class="am on" data-t style="left:259px">R$ 250</span><span class="am" data-t style="left:378px">R$ 500</span>
+        <div class="dep"><span class="dt">Deposit R$ 250 · PIX</span><span>→</span></div>
+        <span class="mn ck" style="left:21px"><img src="a/check.svg" alt="">Local methods</span>
+        <span class="mn ck" style="left:150px"><img src="a/check.svg" alt="">Smart defaults</span>
+        <span class="mn ck" style="left:280px"><img src="a/check.svg" alt="">Live preview</span>
+      </div>
       <svg class="cur" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v17.5l4.6-4.3 3 6.8 3-1.3-3-6.7H15z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>
     </div></div>
     <div class="hatch"></div>
@@ -403,9 +512,61 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
 </section>
 
 <section class="cmp" id="why" aria-labelledby="ch">
-  <div class="tabs rv" aria-hidden="true"><div>WITHOUT SMARTPAYZ</div><div><span class="gb"></span>WITH SMARTPAYZ</div></div>
+  <div class="tabs rv" role="tablist"><button role="tab" aria-selected="false" data-mode="0"><span class="gb r"></span>WITHOUT SMARTPAYZ</button><button role="tab" aria-selected="true" data-mode="1"><span class="gb g"></span>WITH SMARTPAYZ</button></div>
   <div class="body">
-    <div class="ill rv" style="--d:.06"><img src="a/cmp_ill.svg" alt="Stacked routing layers: primary PSP down, fallback 1 active, fallbacks 2 and 3 on standby, smart routing base, 24/7" width="779" height="713" loading="lazy"></div>
+    <div class="ill rv" style="--d:.06"><div class="art"><svg class="io off" viewBox="0 0 779 713" width="779" height="713" xmlns="http://www.w3.org/2000/svg" font-family="GM,ui-monospace,monospace" aria-hidden="true"><g transform="translate(-72 -175)">
+ <g fill="none" stroke="#464648" stroke-dasharray="3 3">
+  <path d="M182 476 330 700M593 215 716 420M655 720 772 772M226 492 590 215M716 420 654 690"/>
+ </g>
+ <!-- empty side columns: no capacity behind the primary -->
+ <g stroke="#3a3a3c" stroke-dasharray="3 3" fill="none">
+  <path d="M572 292 586 309 538 566 524 549Z"/><path d="M617 350 631 367 583 624 569 607Z"/><path d="M662 408 676 425 628 682 614 665Z"/>
+ </g>
+ <!-- primary PSP slab -->
+ <path d="M527 233 539 249 484 502 472 486Z" fill="#3b3b3d" stroke="#000"/>
+ <path d="M224 495 472 486 484 502 236 511Z" fill="#141414" stroke="#000"/>
+ <g transform="matrix(.992 -.028 -.217 1 279 240)">
+  <rect width="250" height="255" fill="#2a2a2b" stroke="#000"/>
+  <g font-size="7" fill="#6a6a6c">
+   <text x="10" y="24">1</text><text x="10" y="38">2</text><text x="10" y="52">3</text><text x="10" y="66">4</text><text x="10" y="80">5</text><text x="10" y="94">6</text><text x="10" y="108">7</text><text x="10" y="122">8</text><text x="10" y="142">9</text><text x="10" y="156">10</text><text x="10" y="170">11</text><text x="10" y="184">12</text>
+  </g>
+  <g fill="#4a4a4c"><rect x="26" y="18" width="140" height="6"/><rect x="26" y="32" width="96" height="6"/><rect x="26" y="46" width="118" height="6"/><rect x="26" y="60" width="128" height="6"/><rect x="26" y="74" width="70" height="6"/><rect x="26" y="88" width="132" height="6"/></g>
+  <g fill="none" stroke="#5a2e26" stroke-dasharray="2 2"><rect x="26" y="102" width="122" height="6"/><rect x="26" y="116" width="84" height="6"/><rect x="26" y="136" width="118" height="6"/><rect x="26" y="150" width="104" height="6"/><rect x="26" y="164" width="126" height="6"/><rect x="26" y="178" width="92" height="6"/></g>
+  <g class="xk"><rect x="176" y="102" width="20" height="20" fill="none" stroke="#ec7856" stroke-dasharray="2 2"/><path d="M181 107l10 10M191 107l-10 10" stroke="#ec7856" stroke-width="1.4"/></g>
+  <path class="fl" d="M198 112H262" stroke="#ec7856" stroke-dasharray="3 3"/>
+  <path d="M0 214H250" stroke="#4a4a4c" stroke-dasharray="3 3"/>
+  <text x="12" y="238" font-size="11" fill="#cfcfcf" font-style="italic">Primary PSP</text>
+  <text class="dn" x="238" y="238" font-size="11" fill="#ec7856" text-anchor="end" font-style="italic">Down</text>
+ </g>
+ <!-- nowhere to go -->
+ <g transform="matrix(.992 -.028 -.217 1 555 318)">
+  <rect width="58" height="26" fill="none" stroke="#ec7856" stroke-dasharray="3 3"/>
+  <text x="29" y="17" font-size="9" fill="#ec7856" text-anchor="middle">NO ROUTE</text>
+ </g>
+ <!-- fallbacks: not configured -->
+ <g font-size="10" font-style="italic" fill="#545456">
+  <g transform="matrix(.992 -.028 -.217 1 274 514)"><path d="M0 0V28H245" fill="none" stroke="#3a3a3c" stroke-dasharray="3 3"/><text x="16" y="18">Fallback 1</text><text x="238" y="18" text-anchor="end">None</text></g>
+  <g transform="matrix(.992 -.028 -.217 1 319 572)"><path d="M0 0V28H245" fill="none" stroke="#3a3a3c" stroke-dasharray="3 3"/><text x="16" y="18">Fallback 2</text><text x="238" y="18" text-anchor="end">None</text></g>
+  <g transform="matrix(.992 -.028 -.217 1 364 630)"><path d="M0 0V28H245" fill="none" stroke="#3a3a3c" stroke-dasharray="3 3"/><text x="16" y="18">Fallback 3</text><text x="238" y="18" text-anchor="end">None</text></g>
+ </g>
+ <!-- dev ticket waiting -->
+ <g transform="matrix(.992 -.028 -.217 1 104 226)">
+  <rect width="150" height="64" fill="#161617" stroke="#3a3a3c"/>
+  <text x="10" y="17" font-size="8" fill="#6a6a6c" letter-spacing=".5">TICKET · PAY-2481</text>
+  <text x="10" y="35" font-size="10" fill="#cfcfcf" font-style="italic">Update routing rule</text>
+  <text x="10" y="53" font-size="8" fill="#ec7856" letter-spacing=".5">ETA · 6 WEEKS</text>
+ </g>
+ <!-- base: manual routing, business hours -->
+ <g transform="matrix(.992 -.028 -.217 1 395 690)"><path d="M0 0V32H262" fill="none" stroke="#3a3a3c" stroke-dasharray="3 3"/><text x="16" y="23" font-size="20" fill="#545456" font-style="italic" text-decoration="line-through">Smart routing</text></g>
+ <g transform="matrix(.992 -.028 -.217 1 338 748)">
+  <rect width="292" height="44" fill="#0b0b0b" stroke="#2a2a2b"/>
+  <text x="14" y="32" font-size="26" fill="#cfcfcf" font-family="Ed,serif">9–5</text>
+  <text x="280" y="26" font-size="9" fill="#9a9a9a" text-anchor="end" font-style="italic">Business hours</text>
+  <rect y="44" width="292" height="6" fill="#ec7856"/>
+ </g>
+</g></svg>
+<img class="iw" src="a/cmp_ill.svg" alt="Stacked routing layers: primary PSP down, fallback 1 active, fallbacks 2 and 3 on standby, smart routing base, 24/7" width="779" height="713" loading="lazy"></div></div>
+    <div class="pane act" data-p="1">
     <h2 id="ch" class="rv">SmartPayz replaces fragmented, <br>rigid payment setups with a <br>single orchestration layer.</h2>
     <div class="acc2 rv" style="--d:.08" data-acc>
       <div class="it on" id="f-fallbacks"><button class="hd" aria-expanded="true">Automated cascading fallbacks</button><div class="bd"><div><p>Smart routing and real-time decisioning keep transactions flowing – automatically, at any hour.</p></div></div></div>
@@ -413,6 +574,17 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
       <div class="it" id="f-visibility"><button class="hd" aria-expanded="false">Complete real-time visibility</button><div class="bd"><div><p>Full transaction logs, player-level insight, and fast issue identification. See everything. Fix anything.</p></div></div></div>
       <div class="it" id="f-market"><button class="hd" aria-expanded="false">Market-native configuration</button><div class="bd"><div><p>Configure front-end UX and back-end logic per market – every region feels truly native.</p></div></div></div>
       <div class="it" id="f-cashier"><button class="hd" aria-expanded="false">Dynamic Virtual Cashier</button><div class="bd"><div><p>Preview, test, and fine-tune the exact cashier experience each player sees – live, at any time.</p></div></div></div>
+    </div>
+    </div>
+    <div class="pane" data-p="0">
+    <h2>Without one orchestration <br>layer, every outage and decline <br>quietly costs you revenue.</h2>
+    <div class="acc2" data-acc>
+      <div class="it on"><button class="hd" aria-expanded="true">Single point of failure</button><div class="bd"><div><p>When your PSP goes down, transactions stop. You wait for a callback while revenue leaks away.</p></div></div></div>
+      <div class="it"><button class="hd" aria-expanded="false">Dev dependency</button><div class="bd"><div><p>Every routing change needs a Jira ticket. Expect a six-week sprint before anything goes live.</p></div></div></div>
+      <div class="it"><button class="hd" aria-expanded="false">Black box: just “Declined”</button><div class="bd"><div><p>No context, no detail. Every failed transaction is revenue leaking silently.</p></div></div></div>
+      <div class="it"><button class="hd" aria-expanded="false">One generic flow for all</button><div class="bd"><div><p>A single template stretched across every market, ignoring local player preferences and needs.</p></div></div></div>
+      <div class="it"><button class="hd" aria-expanded="false">Guessing from lagging data</button><div class="bd"><div><p>You never quite know what players see. Friction builds silently, hurting retention and deposits.</p></div></div></div>
+    </div>
     </div>
   </div>
 </section>
@@ -561,23 +733,70 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
   if(mo){var nums=[].slice.call(document.querySelectorAll('.stats .num'));nums.forEach(function(n){var v=n.dataset.v,m=v.match(/^(.*?)(\d+)(.*)$/);n._p=m[1];n._t=+m[2];n._s=m[3];n.setAttribute('aria-label',v);n.textContent=n._p+'0'+n._s});
     var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;so.unobserve(e.target);var n=e.target,t0=null,D=2400,dl=nums.indexOf(n)*150;(function f(t){if(t0===null)t0=t+dl;var p=Math.max(0,Math.min(1,(t-t0)/D)),k=1-Math.pow(1-p,4);n.textContent=n._p+Math.round(n._t*k)+n._s;if(p<1)requestAnimationFrame(f)})(performance.now())})},{threshold:.5});nums.forEach(function(n){so.observe(n)})}
 
-  /* capabilities card: cursor walks the rule chips and moves the route highlight */
-  var pnl=document.querySelector('.pnl'),cur=pnl.querySelector('.cur'),chips=[].slice.call(pnl.querySelectorAll('.chip')),tbs=[].slice.call(pnl.querySelectorAll('.tb'));
-  var seq=[3,0,4,1,5,2],si=0;
-  function step(){if(!mo)return;var c=chips[seq[si%seq.length]];si++;var x=55+parseFloat(c.style.left)+100,y=200+parseFloat(c.style.top)+16;cur.style.left=x+'px';cur.style.top=y+'px';
-    setTimeout(function(){cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');chips.forEach(function(k){k.classList.toggle('on',k===c)});var ti=si%tbs.length;tbs.forEach(function(t,j){t.style.transform=j===ti?'translateY(-6px)':'';t.style.backgroundColor=j===ti?'rgba(255,255,255,.16)':''})},950)}
+  /* restartable left-to-right text wipe */
+  function wipe(els){if(!mo)return;[].forEach.call(els,function(el,i){el.classList.add('wp');el.classList.remove('go');el.style.setProperty('--wd',(i*.07).toFixed(2)+'s');void el.offsetWidth;el.classList.add('go')})}
+
+  /* capabilities: one illustration per accordion item, cursor walks its targets */
+  var pnl=document.querySelector('.pnl'),cur=pnl.querySelector('.cur'),cards=[].slice.call(pnl.querySelectorAll('.card')),tbs=[].slice.call(pnl.querySelectorAll('.tb'));
+  var TB=[['Currencies','Limits','Retries','Providers','Market flows','Cascading fallbacks'],['Approval rate','Latency','Cost per txn','Retries','Routing rules','Smart routing'],['Logs','Decline codes','Players','Alerts','Webhooks','Transaction history'],['Languages','Currencies','Methods','Limits','Player segments','Virtual cashier']];
+  var SEQ=[[3,0,4,1,5,2],[1,3,0,2],[1,2,3,0,4],[1,5,0,6,2,4]],ck=0,si=0;
+  function tgt(c){return [].slice.call(c.querySelectorAll(c.dataset.k==='0'?'.chip':'[data-t]'))}
+  function setCard(k){if(k===ck)return;ck=k;si=0;cards.forEach(function(c,i){c.classList.toggle('act',i===k)});
+    tbs.forEach(function(t,j){t.querySelector('span').textContent=TB[k][j]});wipe(tbs.map(function(t){return t.querySelector('span')}));
+    wipe(cards[k].querySelectorAll('.mn,.rt,.sv,.row,.lg,.chip,.mt,.am,.dep'));setTimeout(step,500)}
+  function act(c,el){var k=+c.dataset.k;
+    if(k<3)tgt(c).forEach(function(x){x.classList.toggle('on',x===el)});
+    else{var grp=el.classList.contains('mt')?'.mt':'.am';c.querySelectorAll(grp).forEach(function(x){x.classList.toggle('on',x===el)});
+      var dt=c.querySelector('.dt');dt.textContent='Deposit '+c.querySelector('.am.on').textContent+' · '+c.querySelector('.mt.on').dataset.m;wipe([dt])}}
+  function step(){if(!mo)return;var c=cards[ck],sq=SEQ[ck],el=tgt(c)[sq[si%sq.length]];si++;if(!el)return;
+    var pr=pnl.getBoundingClientRect(),sc=pr.width/617,r=el.getBoundingClientRect();
+    cur.style.left=((r.left-pr.left)/sc+Math.min(100,r.width/sc*.66))+'px';cur.style.top=((r.top-pr.top)/sc+r.height/sc*.55)+'px';
+    setTimeout(function(){cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');act(c,el);var ti=si%tbs.length;tbs.forEach(function(t,j){t.style.transform=j===ti?'translateY(-6px)':'';t.style.backgroundColor=j===ti?'rgba(255,255,255,.16)':''})},950)}
   var pv=false;new IntersectionObserver(function(es){pv=es[0].isIntersecting}).observe(pnl);
   setInterval(function(){if(pv&&!document.hidden)step()},2600);
+  document.querySelectorAll('.cap .acc .it').forEach(function(it,i){it.querySelector('.hd').addEventListener('click',function(){setCard(i)})});
+
+  /* accordion bodies wipe in */
+  document.querySelectorAll('[data-acc] .hd').forEach(function(h){h.addEventListener('click',function(){wipe(h.parentNode.querySelectorAll('.bd p'))})});
+
+  /* compare: WITHOUT / WITH */
+  var cmp=document.querySelector('.cmp'),tabsB=[].slice.call(cmp.querySelectorAll('.tabs button')),panes=[].slice.call(cmp.querySelectorAll('.pane')),io2=cmp.querySelector('.io'),iw=cmp.querySelector('.iw');
+  function setMode(m){tabsB.forEach(function(b){b.setAttribute('aria-selected',b.dataset.mode==m)});
+    panes.forEach(function(p){var on=p.dataset.p==m;p.classList.toggle('act',on);if(on){p.querySelectorAll('.rv').forEach(function(x){x.style.opacity='';x.style.filter='none';x.style.translate='none';x.style.webkitMaskImage='none';x.style.maskImage='none'});wipe(p.querySelectorAll('h2,.hd,.it.on .bd p'))}});
+    io2.classList.toggle('off',m!=0);iw.classList.toggle('off',m==0)}
+  tabsB.forEach(function(b){b.addEventListener('click',function(){setMode(+b.dataset.mode)})});
+  cmp.querySelector('.tabs').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){var m=e.key==='ArrowLeft'?0:1;setMode(m);tabsB[m].focus()}});
+
+  /* hero: dots shimmer under the pointer */
+  (function(){var cv=document.querySelector('.hero .dz'),hero=document.querySelector('.hero');if(!cv||!mo||!cv.getContext)return;
+    var ctx=cv.getContext('2d'),S=14.25,O=6.6,cols=Math.ceil(1710/S),rows=Math.ceil(962/S),wt=new Float32Array(cols*rows),en=new Float32Array(cols*rows),ph=new Float32Array(cols*rows),mx=-999,my=-999,run=false;
+    var P=[[130,210,250],[104,148,242],[250,195,68],[64,170,74],[255,255,255],[236,120,86]];
+    for(var i=0;i<ph.length;i++)ph[i]=Math.random()*6.283;
+    var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=1710;c.height=962;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,1710,962).data;
+      for(var r=0;r<rows;r++)for(var q=0;q<cols;q++){var px=Math.round(O+q*S),py=Math.round(O+r*S);if(px<1710&&py<962)wt[r*cols+q]=d[(py*1710+px)*4+3]/140}};im.src='a/hero_canvas.webp';
+    function size(){var w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);ctx.setTransform(dp*w/1710,0,0,dp*h/962,0,0)}
+    size();addEventListener('resize',size);
+    function mv(e){var r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;mx=(p.clientX-r.left)*1710/r.width;my=(p.clientY-r.top)*962/r.height;if(!run){run=true;requestAnimationFrame(draw)}}
+    hero.addEventListener('pointermove',mv);hero.addEventListener('touchmove',mv,{passive:true});hero.addEventListener('pointerleave',function(){mx=my=-999});
+    function draw(t){var s=t/1000,R=190,any=false;ctx.clearRect(0,0,1710,962);
+      for(var r=0;r<rows;r++)for(var q=0;q<cols;q++){var k=r*cols+q,w=wt[k];if(w<.03)continue;var x=O+q*S,y=O+r*S,dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;
+        if(d2<R*R){var f=1-Math.sqrt(d2)/R;f=f*f;if(f>en[k])en[k]+=(f-en[k])*.35}
+        var e=en[k];if(e<.01){en[k]=0;continue}any=true;en[k]*=.955;
+        var tw=.6+.4*Math.sin(s*5+ph[k]+(x+y)*.02),hp=(s*.9+ph[k]*.6+(x-y)*.006)%6;if(hp<0)hp+=6;var a=P[hp|0],b2=P[((hp|0)+1)%6],m=hp-(hp|0);
+        ctx.fillStyle='rgba('+((a[0]+(b2[0]-a[0])*m)|0)+','+((a[1]+(b2[1]-a[1])*m)|0)+','+((a[2]+(b2[2]-a[2])*m)|0)+','+Math.min(1,e*tw*Math.min(1,w*2.5+.45)*2.2).toFixed(3)+')';
+        ctx.beginPath();ctx.arc(x,y,1.9+e*3*tw,0,6.283);ctx.fill()}
+      if(any||mx>-999)requestAnimationFrame(draw);else{run=false;ctx.clearRect(0,0,1710,962)}}
+  })();
 
   /* per-frame: reveals + parallax */
-  var hero=document.querySelector('.hero'),hbg=hero.querySelector('.bg'),hcv=hero.querySelector('.cv'),col=document.querySelector('.cta .col'),blu=document.querySelector('.cta .blu'),cta=document.querySelector('.cta'),ill=document.querySelector('.cmp .ill img'),pbg=pnl.querySelector('.pbg');
+  var hero=document.querySelector('.hero'),hbg=hero.querySelector('.bg'),hcv=hero.querySelector('.cv'),hdz=hero.querySelector('.dz'),col=document.querySelector('.cta .col'),blu=document.querySelector('.cta .blu'),cta=document.querySelector('.cta'),ill=document.querySelector('.cmp .ill .art'),pbg=pnl.querySelector('.pbg');
   function tick(t){var y=scrollY,vh=innerHeight,zz=desk()?z():1;
     if(rvs.length){var mx=document.documentElement.scrollHeight-vh;
       for(var i=0;i<rvs.length;i++){var o=rvs[i],top=o.y-y+o.d*vh*.3,tmax=o.y-mx+o.d*vh*.3,full=Math.min(vh*.86,Math.max(vh*.6,tmax)),p=(vh*.98-top)/Math.max(1,vh*.98-full);p=p<0?0:p>1?1:p;
-        if(Math.abs(p-o.p)<.001)continue;o.p=p;var e=1-Math.pow(1-p,3);o.el.style.opacity=e.toFixed(3);o.el.style.filter=e>.995?'none':'blur('+((1-e)*6).toFixed(2)+'px)';o.el.style.translate='0 '+((1-e)*90).toFixed(1)+'px'}}
+        if(Math.abs(p-o.p)<.001)continue;o.p=p;var e=1-Math.pow(1-p,3);o.el.style.opacity=e.toFixed(3);o.el.style.filter=e>.995?'none':'blur('+((1-e)*4).toFixed(2)+'px)';o.el.style.translate='0 '+((1-e)*40).toFixed(1)+'px';var mk=e>.995?'none':'linear-gradient(90deg,#000 44%,transparent 56%)';o.el.style.webkitMaskImage=mk;o.el.style.maskImage=mk;if(e<=.995){var mp=((1-e)*100).toFixed(1)+'% 0';o.el.style.webkitMaskPosition=mp;o.el.style.maskPosition=mp}}}
     if(mo){var s=t/1000;
       hbg.style.transform='translate3d('+(Math.sin(s*.11)*22).toFixed(1)+'px,'+(y*.18/zz+Math.cos(s*.09)*14).toFixed(1)+'px,0) scale('+(1.04+Math.sin(s*.07)*.03+Math.min(y,900)/6000).toFixed(4)+')';
-      hcv.style.transform='translate3d(0,'+(y*-.08/zz).toFixed(1)+'px,0)';
+      hcv.style.transform=hdz.style.transform='translate3d(0,'+(y*-.08/zz).toFixed(1)+'px,0)';
       pbg.style.transform='translate3d('+(Math.sin(s*.13)*14).toFixed(1)+'px,'+(Math.cos(s*.1)*10).toFixed(1)+'px,0) scale(1.03)';
       ill.style.transform='translate3d(0,'+(Math.sin(s*.8)*5).toFixed(2)+'px,0)';
       if(desk()){var r=cta.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;c=Math.max(-1.2,Math.min(1.2,c));col.style.transform='translate3d(0,'+(c*34).toFixed(1)+'px,0) rotate('+(c*-.6).toFixed(2)+'deg)';blu.style.transform='translate3d(0,'+(c*-30).toFixed(1)+'px,0)'}
