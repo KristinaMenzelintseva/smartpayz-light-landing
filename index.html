@@ -125,7 +125,7 @@ img{display:block;max-width:none}
 html:not(.mo) .wp{-webkit-mask-image:none;mask-image:none}
 
 /* hero dots */
-.hero .dz{position:absolute;left:0;top:0;width:1710px;height:962px;pointer-events:none}
+.hero .dz{position:absolute;left:0;top:0;width:1710px;height:962px;pointer-events:none;opacity:.45}
 
 /* capability card variants */
 .card{transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -389,8 +389,8 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
 <main>
 <section class="hero" id="top">
   <div class="bg"><img src="a/hero_bg.webp" alt="" width="960" height="540"></div>
-  <img class="cv" src="a/hero_canvas.webp" alt="" width="1710" height="962">
-  <canvas class="dz" aria-hidden="true"></canvas>
+  <img class="cv" src="a/hero_lines.webp" alt="" width="1710" height="962">
+  <img class="dz" src="a/hero_dots.svg" alt="" width="1710" height="962">
   <div class="cnt">
     <h1 class="rv">Payment Performance and Control Platform</h1>
     <p class="rv" style="--d:.08">SmartPayz gives you complete control over payment flows, intelligent routing, and real-time performance optimization — all through one unified platform.</p>
@@ -808,26 +808,6 @@ html.mo .rv{opacity:0;will-change:opacity,translate,filter}
   else tabsB.forEach(function(b){b.querySelector('.gb').style.transform=b.dataset.mode==1?'none':'scaleX(0)'});
   show(1,0,false);bar();
 
-  /* hero: dots shimmer under the pointer */
-  (function(){var cv=document.querySelector('.hero .dz'),hero=document.querySelector('.hero');if(!cv||!mo||!cv.getContext)return;
-    var ctx=cv.getContext('2d'),S=14.25,O=6.6,cols=Math.ceil(1710/S),rows=Math.ceil(962/S),wt=new Float32Array(cols*rows),en=new Float32Array(cols*rows),ph=new Float32Array(cols*rows),mx=-999,my=-999,run=false;
-    var P=[[130,210,250],[104,148,242],[250,195,68],[64,170,74],[255,255,255],[236,120,86]];
-    for(var i=0;i<ph.length;i++)ph[i]=Math.random()*6.283;
-    var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=1710;c.height=962;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,1710,962).data;
-      for(var r=0;r<rows;r++)for(var q=0;q<cols;q++){var px=Math.round(O+q*S),py=Math.round(O+r*S);if(px<1710&&py<962)wt[r*cols+q]=d[(py*1710+px)*4+3]/140}};im.src='a/hero_canvas.webp';
-    function size(){var w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);ctx.setTransform(dp*w/1710,0,0,dp*h/962,0,0)}
-    size();addEventListener('resize',size);
-    function mv(e){var r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;mx=(p.clientX-r.left)*1710/r.width;my=(p.clientY-r.top)*962/r.height;if(!run){run=true;requestAnimationFrame(draw)}}
-    hero.addEventListener('pointermove',mv);hero.addEventListener('touchmove',mv,{passive:true});hero.addEventListener('pointerleave',function(){mx=my=-999});
-    function draw(t){var s=t/1000,R=190,any=false;ctx.clearRect(0,0,1710,962);
-      for(var r=0;r<rows;r++)for(var q=0;q<cols;q++){var k=r*cols+q,w=wt[k];if(w<.03)continue;var x=O+q*S,y=O+r*S,dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;
-        if(d2<R*R){var f=1-Math.sqrt(d2)/R;f=f*f;if(f>en[k])en[k]+=(f-en[k])*.35}
-        var e=en[k];if(e<.01){en[k]=0;continue}any=true;en[k]*=.955;
-        var tw=.6+.4*Math.sin(s*5+ph[k]+(x+y)*.02),hp=(s*.9+ph[k]*.6+(x-y)*.006)%6;if(hp<0)hp+=6;var a=P[hp|0],b2=P[((hp|0)+1)%6],m=hp-(hp|0);
-        ctx.fillStyle='rgba('+((a[0]+(b2[0]-a[0])*m)|0)+','+((a[1]+(b2[1]-a[1])*m)|0)+','+((a[2]+(b2[2]-a[2])*m)|0)+','+Math.min(1,e*tw*Math.min(1,w*2.5+.45)*2.2).toFixed(3)+')';
-        ctx.beginPath();ctx.arc(x,y,1.9+e*3*tw,0,6.283);ctx.fill()}
-      if(any||mx>-999)requestAnimationFrame(draw);else{run=false;ctx.clearRect(0,0,1710,962)}}
-  })();
 
   /* per-frame: reveals + parallax */
   var hero=document.querySelector('.hero'),hbg=hero.querySelector('.bg'),hcv=hero.querySelector('.cv'),hdz=hero.querySelector('.dz'),col=document.querySelector('.cta .col'),blu=document.querySelector('.cta .blu'),cta=document.querySelector('.cta'),ill=document.querySelector('.cmp .ill .art'),pbg=pnl.querySelector('.pbg');
