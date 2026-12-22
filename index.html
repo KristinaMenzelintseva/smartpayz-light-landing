@@ -236,6 +236,14 @@ main>section,.ft{position:relative}
 .why .tx p{margin-top:24px;font-size:18px;line-height:24px;color:#727272;letter-spacing:-.3px}
 .why .rv-img{position:absolute;left:739px;top:0;width:739px;height:624px;overflow:hidden;background:#0d3c8e}
 .why .rv-img img{width:740px;height:625px;object-fit:cover}
+.why .scan{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.why .scan i{position:absolute;top:9.1%;bottom:9.1%;left:9.2%;width:2px;background:#fff;box-shadow:0 0 12px 2px rgba(130,210,250,.8);opacity:0}
+.why .scan i::before{content:"";position:absolute;right:2px;top:0;bottom:0;width:120px;background:linear-gradient(90deg,transparent,rgba(130,210,250,.22))}
+.why .scan b{position:absolute;left:9.2%;top:4.2%;font:400 10px/12px var(--gm);letter-spacing:.08em;color:rgba(255,255,255,.75);text-transform:uppercase;opacity:0}
+.why .scan.go i{animation:scn 5s cubic-bezier(.45,0,.3,1) infinite}
+.why .scan.go b{animation:scl 5s steps(1) infinite}
+@keyframes scn{0%{left:9.2%;opacity:0}6%{opacity:1}68%{left:90.8%;opacity:1}74%,100%{left:90.8%;opacity:0}}
+@keyframes scl{0%{opacity:1}12%{opacity:.35}24%{opacity:1}36%{opacity:.35}48%{opacity:1}74%,100%{opacity:0}}
 
 /* ---------- CTA ---------- */
 .cta{height:836px;position:relative;overflow:hidden;background:#080808}
@@ -466,10 +474,10 @@ html.mo .hero .rv{opacity:1;will-change:auto;-webkit-mask-image:linear-gradient(
         <div class="rt">+11.4%</div>
         <span class="mn" style="right:21px;top:76px;letter-spacing:.1em">Approval uplift · 30D</span>
         <div class="dl" style="top:112px"></div>
-        <div class="row" data-t style="top:124px"><span>PSP 01</span><span class="tr"><b style="--w:.78"></b></span><span class="vl">78.2%</span></div>
-        <div class="row on" data-t style="top:154px"><span>PSP 02</span><span class="tr"><b style="--w:.93"></b></span><span class="vl">92.6%</span></div>
-        <div class="row" data-t style="top:184px"><span>PSP 03</span><span class="tr"><b style="--w:.84"></b></span><span class="vl">84.1%</span></div>
-        <div class="row" data-t style="top:214px"><span>PSP 04</span><span class="tr"><b style="--w:.89"></b></span><span class="vl">88.9%</span></div>
+        <div class="row" data-t style="top:124px"><span>PSP 01</span><span class="tr"><b style="transition-delay:0.42s;--w:.78"></b></span><span class="vl">78.2%</span></div>
+        <div class="row on" data-t style="top:154px"><span>PSP 02</span><span class="tr"><b style="transition-delay:0.64s;--w:.93"></b></span><span class="vl">92.6%</span></div>
+        <div class="row" data-t style="top:184px"><span>PSP 03</span><span class="tr"><b style="transition-delay:0.86s;--w:.84"></b></span><span class="vl">84.1%</span></div>
+        <div class="row" data-t style="top:214px"><span>PSP 04</span><span class="tr"><b style="transition-delay:1.08s;--w:.89"></b></span><span class="vl">88.9%</span></div>
         <div class="dl" style="top:246px"></div>
         <svg class="spk" viewBox="0 0 465 40" preserveAspectRatio="none"><path d="M0 34 40 31 80 33 120 27 160 29 200 22 240 24 280 17 320 19 360 11 400 13 440 6 465 4" fill="none" stroke="#82d2fa" stroke-width="1.5"/></svg>
         <span class="mn ck" style="left:21px"><img src="a/check.svg" alt="">Smart routing</span>
@@ -624,7 +632,7 @@ html.mo .hero .rv{opacity:1;will-change:auto;-webkit-mask-image:linear-gradient(
         <h2 id="wh" class="rv">Why We Built It?</h2>
         <p class="rv" style="--d:.08">SmartPayz wasn't built in a lab. It was built by payments professionals who managed these same challenges every day – low conversion, fragmented providers, zero control – and decided to fix them.</p>
       </div>
-      <div class="rv-img rv" style="--d:.1"><img src="a/review.webp" alt="Sample review card with every personal field highlighted for review (fictional data)" width="1480" height="1251" loading="lazy"></div>
+      <div class="rv-img rv" style="--d:.1"><img src="a/review.webp" alt="Sample review card with every personal field highlighted for review (fictional data)" width="1480" height="1251" loading="lazy"><span class="scan" aria-hidden="true"><b>Scanning · personal fields</b><i></i></span></div>
     </div>
     <div class="hatch"></div>
   </div>
@@ -840,12 +848,19 @@ html.mo .hero .rv{opacity:1;will-change:auto;-webkit-mask-image:linear-gradient(
     its.forEach(function(it){it.querySelector('.hd').addEventListener('click',function(){pr=0})});
     (function lp(t){if(on&&!document.hidden){if(tl!==null){pr+=(t-tl)/D;if(pr>=1){pr=0;var k=its.findIndex(function(x){return x.classList.contains('on')});its[(k+1)%its.length].querySelector('.hd').click()}var a=its.filter(function(x){return x.classList.contains('on')})[0];if(a)a.querySelector('.pg').style.transform='scaleX('+pr.toFixed(4)+')'}tl=t}else tl=null;requestAnimationFrame(lp)})(performance.now())})();
 
+  /* capabilities: the tab stack fans out layer by layer as the block scrolls in */
+  var capS=document.querySelector('.cap'),tbF=[].slice.call(document.querySelectorAll('.pnl .tb')),tbK=-1;
+  function tabFx(vh){var r=capS.getBoundingClientRect(),k=Math.max(0,Math.min(1,(vh-r.top-vh*.1)/(vh*.8)));if(k<=tbK+.002)return;tbK=k;
+    tbF.forEach(function(t,j){var top=parseFloat(t.style.top),d=186-top,kk=Math.max(0,Math.min(1,(k-(5-j)*.07)/.6)),e=1-Math.pow(1-kk,3);t.style.translate=e>.998?'none':'0 '+((1-e)*d).toFixed(1)+'px';t.style.opacity=(.25+.75*e).toFixed(3)})}
+  /* review card: a scan line sweeps the card while it is on screen */
+  var scan=document.querySelector('.why .scan');if(scan&&mo)new IntersectionObserver(function(es){scan.classList.toggle('go',es[0].isIntersecting)},{threshold:.3}).observe(scan);
+
   /* big objects swing up out of a 3D tilt as they scroll in */
-  var tilts=[].slice.call(document.querySelectorAll('.qg,.cmp .body,.why .rv-img img,.cta .crd')).map(function(el){return {el:el,k:-1}});
+  var tilts=[].slice.call(document.querySelectorAll('.qg,.cmp .body,.why .rv-img,.cta .crd')).map(function(el){return {el:el,k:-1}});
   function tiltFx(vh){tilts.forEach(function(o){var r=o.el.parentNode.getBoundingClientRect(),k=Math.max(0,Math.min(1,(vh-r.top-vh*.12)/(vh*.75)));if(k<=o.k+.002)return;o.k=k;var e=1-Math.pow(1-k,3);
     o.el.style.transformOrigin='50% 100%';o.el.style.transform=e>.998?'':'perspective(1600px) rotateX('+((1-e)*30).toFixed(2)+'deg) scale('+(.93+.07*e).toFixed(4)+')'})}
   function tick(t){var y=scrollY,vh=innerHeight,zz=desk()?z():1;
-    if(mo)tiltFx(vh);
+    if(mo){tiltFx(vh);tabFx(vh)}
     if(rvs.length){var mx=document.documentElement.scrollHeight-vh;
       for(var i=0;i<rvs.length;i++){var o=rvs[i],top=o.y-y+o.d*vh*.3,tmax=o.y-mx+o.d*vh*.3,full=Math.min(vh*.86,Math.max(vh*.6,tmax)),p=(vh*.98-top)/Math.max(1,vh*.98-full);p=p<0?0:p>1?1:p;
         if(p<=o.p+.001)continue;o.p=p;var e=1-Math.pow(1-p,3);o.el.style.opacity=e.toFixed(3);o.el.style.filter=e>.995?'none':'blur('+((1-e)*4).toFixed(2)+'px)';o.el.style.translate='0 '+((1-e)*40).toFixed(1)+'px';var mk=e>.995?'none':'linear-gradient(90deg,#000 44%,transparent 56%)';o.el.style.webkitMaskImage=mk;o.el.style.maskImage=mk;if(e<=.995){var mp=((1-e)*100).toFixed(1)+'% 0';o.el.style.webkitMaskPosition=mp;o.el.style.maskPosition=mp}}}
